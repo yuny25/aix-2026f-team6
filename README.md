@@ -35,8 +35,6 @@ streamlit run novelstreamlit.py
 - 다인원 동시 테스트 시 브라우저 쿠키(dayfic_d)와 URL 파라미터(u)로 기기를 구분하므로, 다른 참여자로 테스트할 때는 시크릿 창 또는 서로 다른 브라우저/기기로 접속해 주세요.
 
 ## 4. 아키텍처 / Architecture
-![architecture](docs/architecture.png)
-
 - 표현 계층 / Presentation: novelstreamlit.py 내 UI 렌더링 및 상태 갱신 담당 (view_home, view_input, view_vote, view_closed, view_room, apply_theme, apply_layout_css, @st.fragment 5초 간격 실시간 현황 갱신)
 - 로직 계층 / Logic:방 단계 전이, 익명 투표 집계·순위 계산, AI 프롬프트 구성 및 지수 백오프 재시도·후처리 담당 (effective_phase, create_room, join_room, start_vote, cast_vote, tally, ranking, build_story_prompt, gemini_text, gemini_image, convert_story, submit_story)
 - 데이터 계층 / Data:로그인·DB 없이 서버 메모리(Store, @st.cache_resource + threading.RLock)에 방·작품·투표 데이터를 보관하며, 쿠키(dayfic_d)와 URL 쿼리 파라미터(u)의 32자리 16진수 UUID로 기기 및 방장 권한을 식별 (init_identity, get_store)
@@ -59,4 +57,4 @@ streamlit run novelstreamlit.py
 | 이다현 | 자료 조사(인터뷰 분석) | - |
 
 ## 7. 라이선스 / License
-MIT — 선택 이유 / Why:
+MIT — 선택 이유 / Why:오픈소스 생태계의 표준 라이선스로, 저작권 및 라이선스 표시 조건만 지키면 누구나 자유롭게 코드를 열람·수정·재배포할 수 있어 학습 및 프로젝트 결과물 공유 목적에 가장 적합하기 때문입니다.
