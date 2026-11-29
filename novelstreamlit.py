@@ -544,23 +544,38 @@ def _read_cookie():
         return None
 
 def init_identity() -> str:
-    """로그인 없음: 기기ID(랜덤)로만 구분. 주소(URL)가 아니라 브라우저 쿠키에 저장한다.
-    -> 주소를 통째로 공유해도 다른 사람이 같은 사람으로 인식되지 않는다."""
+    """기기ID: 브라우저 쿠키가 기준. 서버가 쿠키를 못 읽어도 ?_d= 로 한 번 넘겨 받아 맞춘다."""
     d = st.session_state.get("dev")
     if not d:
         c = _read_cookie()
+        q = st.query_params.get("_d")
         if c and re.fullmatch(r"[0-9a-f]{32}", c):
-            d, is_new = c, False
+            d = c
+        elif q and re.fullmatch(r"[0-9a-f]{32}", q):
+            d = q                       # 브라우저 쿠키 값을 넘겨받음
         else:
-            d, is_new = uuid.uuid4().hex, True
+            d = uuid.uuid4().hex
         st.session_state["dev"] = d
-        st.session_state["dev_new"] = is_new
-    if st.session_state.get("dev_new"):  # 쿠키가 없으면 브라우저에 저장(새로고침해도 유지)
-        components.html(
-            f"<script>window.parent.document.cookie="
-            f"'{COOKIE_NAME}={d}; path=/; max-age={ROOM_TTL_DAYS * 86400}; SameSite=Lax';</script>",
-            height=0,
-        )
+    if "_d" in st.query_params:         # 주소에 ID가 남아 공유되지 않게 바로 제거
+        st.query_params.pop("_d")
+    components.html(
+        f"""<script>
+        (function() {{
+          var P = window.parent, id = "{d}", name = "{COOKIE_NAME}";
+          var m = P.document.cookie.match(new RegExp("(?:^|; )" + name + "=([0-9a-f]{{32}})"));
+          if (m) {{
+            if (m[1] !== id && P.location.search.indexOf("_d=") < 0) {{
+              var u = new URL(P.location.href);
+              u.searchParams.set("_d", m[1]);
+              P.location.replace(u.toString());
+            }}
+          }} else {{
+            P.document.cookie = name + "=" + id + "; path=/; max-age={ROOM_TTL_DAYS * 86400}; SameSite=Lax";
+          }}
+        }})();
+        </script>""",
+        height=0,
+    )
     return d
 
 
