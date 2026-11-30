@@ -47,16 +47,16 @@
 
 | # | 제목 Title | 담당 Owner | 완료 Done |
 |---|---|---|---|
-|  | mvp 개발 | 장윤영 | [x] |
+|  | mvp 개발 | 장윤영 | [v] |
 |  | 추가 기능 개발  | 박정하 | [ ] |
 |  | 추가 기능 개발 | 이다현 | [ ] |
-|  | 검토 및 개선 | 김현승 | [x] |
+|  | 검토 및 개선 | 김현승 | [v] |
 
 ---
 
 ## ④ 오늘 진행한 것 / Progress today
 
-- [v] 이번 활동에서 AI를 사용했다면 `PROMPTS.md`에 기록했습니다 / Logged any AI use in `PROMPTS.md`
+- [x] 이번 활동에서 AI를 사용했다면 `PROMPTS.md`에 기록했습니다 / Logged any AI use in `PROMPTS.md`
 
 ---
 
