@@ -3,7 +3,7 @@
 **배포와 문서화 / Deployment and documentation**
 
 - 작성일 / Date: 
-- 참여자 / Present: 
+- 참여자 / Present: 장윤영, 김현승, 박정하, 이다현
 - 결과보고서 / Report chapter: 7장 검증과 실행 환경
 - 최종 반영 / Feeds into: 제출물 ② ③ / Submissions ② ③
 
@@ -22,21 +22,21 @@
 
 ## 비밀 정보 처리 / Secret handling
 
-- [ ] 환경변수 분리 Env vars
-- [ ] .gitignore
-- [ ] 커밋 이력에 키 없음 No key in history
+- [x] 환경변수 분리 Env vars
+- [x] .gitignore
+- [x] 커밋 이력에 키 없음 No key in history
 
 ## 타 팀원 PC에서 README만으로 실행 / Ran elsewhere using README only
 
-- [ ] 성공 Success  → 보완 Fixes:
+- [x] 성공 Success  → 보완 Fixes:
 
 ## README 완성도 / README completeness
 
-- [ ] 문제정의 Problem
-- [ ] 사용자 Users
-- [ ] 실행방법 How to run
-- [ ] 아키텍처 Architecture
-- [ ] 팀원 Team
+- [x] 문제정의 Problem
+- [x] 사용자 Users
+- [x] 실행방법 How to run
+- [x] 아키텍처 Architecture
+- [x] 팀원 Team
 
 ---
 
